@@ -160,3 +160,39 @@ grant execute on function public.info_acara(), public.daftar_hadir(text, text, t
 grant execute on function public.boleh_presensi(), public.presensi_data(text), public.presensi_centang(bigint, boolean),
   public.presensi_go_show(text, text, text, text), public.presensi_hapus(bigint), public.atur_acara(text, text, boolean)
   to authenticated;
+
+-- ---------- sub judul acara + keterangan beberapa baris ----------
+insert into public.pengaturan (kunci, nilai, keterangan)
+values ('acara_subjudul', '', 'Sub judul acara di form pendaftaran (boleh kosong)')
+on conflict (kunci) do nothing;
+
+create or replace function public.info_acara()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'nama',     public.acara_aktif(),
+    'subjudul', coalesce((select nilai from public.pengaturan where kunci = 'acara_subjudul'), ''),
+    'tanggal',  coalesce((select nilai from public.pengaturan where kunci = 'acara_tanggal'), ''),
+    'buka',     coalesce((select nilai from public.pengaturan where kunci = 'pendaftaran_buka'), 'ya') = 'ya')
+$$;
+
+drop function if exists public.atur_acara(text, text, boolean);
+create or replace function public.atur_acara(p_nama text, p_tanggal text, p_buka boolean, p_subjudul text default null)
+returns void language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not coalesce((select p.admin from public.panitia p where p.user_id = auth.uid()), false) then
+    raise exception 'khusus admin';
+  end if;
+  if length(btrim(coalesce(p_nama, ''))) < 3 then raise exception 'nama acara terlalu pendek'; end if;
+  insert into public.pengaturan (kunci, nilai) values
+    ('acara_nama', btrim(p_nama)), ('acara_tanggal', btrim(coalesce(p_tanggal, ''))),
+    ('pendaftaran_buka', case when p_buka then 'ya' else 'tidak' end)
+  on conflict (kunci) do update set nilai = excluded.nilai;
+  if p_subjudul is not null then
+    insert into public.pengaturan (kunci, nilai) values ('acara_subjudul', btrim(p_subjudul))
+    on conflict (kunci) do update set nilai = excluded.nilai;
+  end if;
+end $$;
+revoke all on function public.atur_acara(text, text, boolean, text) from public;
+grant execute on function public.atur_acara(text, text, boolean, text) to authenticated;
+grant execute on function public.info_acara() to anon, authenticated;
+
