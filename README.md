@@ -22,3 +22,12 @@ dan bisa dilihat lagi lewat pilihan acara di halaman Presensi.
 ## Keamanan
 - Data peserta hanya bisa dibaca panitia yang sudah login. Pengunjung form tidak bisa melihat daftar.
 - Jangan menaruh **secret / service_role key** di file mana pun. Yang dipakai hanya kunci publishable.
+
+## Banner form
+- File: `banner.jpg` di halaman utama repo. Ganti gambar = unggah file baru dengan nama yang sama.
+- **Ukuran standar: 1280 × 720 piksel (16:9)**, format JPG, idealnya di bawah 300 KB.
+- Logo dan objek penting diberi jarak sekitar 5% (±60 piksel) dari tepi.
+- **Judul dan sub judul acara ditulis di gambar banner.** Di form, keduanya tidak tampil sebagai teks
+  (hanya dibaca pembaca layar dan dipakai sebagai judul tab browser).
+- Keterangan (tanggal, waktu, tempat) tetap tampil sebagai teks di bawah banner.
+- Nama acara tetap diisi di halaman Presensi (Pengaturan acara), karena dipakai untuk memisahkan daftar tiap acara.

@@ -23,11 +23,14 @@ h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800
 .atas button:hover,.atas a:hover{color:#fff;text-decoration:underline}
 
 .wrap{max-width:640px}
-.kartu{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:22px;background:var(--bg)}
+.kartu{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:22px;background:var(--bg);overflow:hidden}
+.banner{display:block;width:calc(100% + 44px);margin:-22px -22px 18px;height:auto}
 .acara{margin:0 0 4px;font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15}
 .subjudul{margin:2px 0 10px;font-size:17px;font-weight:700;font-style:italic;color:#9a7a12}
 .tgl{color:var(--mute);margin:0 0 18px;white-space:pre-line;line-height:1.6}
 .subjudul:empty{display:none}
+/* judul & sub judul sudah ada di gambar banner: tetap ada untuk pembaca layar, tidak tampil */
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 label,legend{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
 fieldset{border:0;margin:0;padding:0}
 input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
@@ -53,9 +56,10 @@ button{font:inherit;cursor:pointer}
 <header class="atas"><div class="in"><span><b>BPK PKK KAJ</b> · Pendaftaran</span></div></header>
 <main class="wrap">
   <div class="kartu">
+    <img class="banner" src="banner.jpg" alt="Pertemuan Awal Tahun BPK PKK KAJ 2027" width="1200" height="1007">
     <p class="gk" style="margin:0 0 6px;color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Form Pendaftaran</p>
-    <h1 class="acara" id="acara">Memuat…</h1>
-    <p class="subjudul" id="subjudul"></p>
+    <h1 class="acara sr" id="acara">Memuat…</h1>
+    <p class="subjudul sr" id="subjudul"></p>
     <p class="tgl" id="tgl"></p>
 
     <form id="f" novalidate hidden>
@@ -111,6 +115,8 @@ button{font:inherit;cursor:pointer}
   rpc('info_acara').then(function (a) {
     $('acara').textContent = a.nama || 'Pendaftaran';
     $('subjudul').textContent = a.subjudul || '';
+    var bn = document.querySelector('.banner');
+    if (bn) bn.alt = [a.nama, a.subjudul].filter(Boolean).join(' – ');
     $('tgl').textContent = a.tanggal || '';
     document.title = 'Pendaftaran ' + (a.nama || '') + ' - BPK PKK KAJ';
     if (a.buka) $('f').hidden = false; else $('tutup').hidden = false;
