@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presensi Kehadiran - BPK PKK KAJ</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="https://infobpk.github.io/Info-BPK/favicon.png">
+<link rel="apple-touch-icon" href="https://infobpk.github.io/Info-BPK/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c0d);--ink:light-dark(#1d1012,#f6eded);--mute:light-dark(#6d5a5c,#b9a5a7);--line:light-dark(#eadfe0,#3a2427);--soft:light-dark(#fbf3f3,#221315);--gold:#c9a227;--red:light-dark(#b3121f,#e2434f);--ok:light-dark(#067647,#4ad08a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px max(5vw,16px) 90px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 24px;max-width:70ch}
+.atas{background:#1d1012;color:#fff;padding:0 max(5vw,16px)}
+.atas .in{max-width:1120px;margin:0 auto;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.atas b{color:var(--gold)}
+.atas a,.atas button{color:#f3e6e7;font-weight:600;font-size:14px;font-family:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+.atas button:hover,.atas a:hover{color:#fff;text-decoration:underline}
+.masuk{max-width:420px;margin:40px auto;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:22px}
+.masuk label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.masuk input{width:100%}
+.lama{background:light-dark(#fff6db,#2b2410);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+
+button{font:inherit;cursor:pointer}
+input[type=text],select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.tgl{color:var(--mute);margin:0 0 4px}
+.link{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin:8px 0 18px}
+.link code{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--ink);word-break:break-all}
+.btn{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}
+.btn.utama{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.stat div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.stat .h b{color:var(--ok)}
+.alat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.alat input[type=text]{flex:1 1 220px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:var(--soft);font-size:13px;font-weight:700}
+td.no,th.no{width:44px;text-align:right;color:var(--mute)}
+td.cek,th.cek{width:70px;text-align:center}
+td.cek input{width:24px;height:24px;accent-color:#067647;cursor:pointer}
+tr.hadir td{background:light-dark(#effaf3,#13261b)}
+td.ket{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--gold);color:#1d1012}
+.hps{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;padding:4px 8px;border-radius:8px}
+.hps:hover{color:var(--red);background:var(--soft)}
+.kosong{padding:24px;text-align:center;color:var(--mute)}
+h2{font-size:19px;margin:28px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.gs td{padding:6px 8px}
+.gs input[type=text],.gs select{width:100%;font-size:14px;padding:8px}
+.gs td.aksi{width:110px}
+.msg{font-size:14px;min-height:20px;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--red)}
+details.atur{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+details.atur summary{font-weight:700;cursor:pointer}
+details.atur label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+details.atur input[type=text]{width:100%}
+.cetak-saja{display:none}
+@media(max-width:640px){.sembunyi-hp{display:none}}
+@media print{
+  .atas,.masuk,.alat,.link,.layar,details.atur,.hps,.gs-layar,.msg{display:none!important}
+  .cetak-saja{display:table-row-group}
+  body{font-size:12px}
+  .wrap{padding:0;max-width:none}
+  h1{font-size:20px}
+  .stat{grid-template-columns:repeat(4,1fr)}
+  .stat div{padding:4px 8px}.stat b{font-size:16px}
+  .tbl{border:0;overflow:visible}
+  table{font-size:12px}
+  th,td{padding:5px 6px;border:1px solid #999}
+  tr{break-inside:avoid}
+  td.cek input{display:none}
+  td.cek::before{content:"☐";font-size:16px}
+  tr.hadir td.cek::before{content:"☑"}
+  tr.hadir td{background:none}
+  .sembunyi-hp{display:table-cell}
+}
+@media(max-width:640px){.gs thead{display:none}.gs tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;border-bottom:1px solid var(--line)}.gs td{padding:0;border:0}.gs td:first-child{grid-column:1/-1}.gs td.aksi{width:auto;grid-column:1/-1}.gs .g-s{width:100%}#akun-email{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="atas"><div class="in"><span><b>BPK PKK KAJ</b> · Presensi</span><span id="akun" hidden><span id="akun-email"></span> · <button id="keluar" type="button">Keluar</button></span></div></header>
+<section class="masuk" id="masuk" hidden>
+  <h1 style="font-size:24px">Masuk panitia</h1>
+  <p class="sub">Gunakan email dan kata sandi panitia.</p>
+  <form id="f-masuk">
+    <label for="m-email">Email</label><input id="m-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="m-sandi">Kata sandi</label><input id="m-sandi" type="password" autocomplete="current-password">
+    <button class="btn utama" style="margin-top:16px;width:100%;min-height:44px" type="submit">Masuk</button>
+    <p class="msg" id="m-msg"></p>
+  </form>
+</section>
+<main class="wrap" id="utama" hidden>
+  <h1 id="judul">Presensi Kehadiran</h1>
+  <p class="tgl" id="tgl"></p>
+  <p class="lama layar" id="lama" hidden></p>
+  <p class="link layar">Form pendaftaran: <code id="url-daftar"></code>
+    <button class="btn" id="salin" type="button">Salin link</button>
+    <span id="status-daftar"></span></p>
+
+  <div class="stat">
+    <div><b id="s-daftar">0</b><span>Terdaftar</span></div>
+    <div class="h"><b id="s-hadir">0</b><span>Hadir</span></div>
+    <div><b id="s-gs">0</b><span>Go show</span></div>
+    <div><b id="s-belum">0</b><span>Belum hadir</span></div>
+  </div>
+
+  <div class="alat">
+    <input id="cari" type="text" placeholder="Cari nama atau PD/Komkat/Perduki…" aria-label="Cari">
+    <select id="f-tugas" aria-label="Penugasan">
+      <option value="">Semua penugasan</option>
+      <option>Koordinator</option>
+      <option>BPK Harian/Inti</option>
+    </select>
+    <select id="f-status" aria-label="Status">
+      <option value="">Semua</option>
+      <option value="belum">Belum hadir</option>
+      <option value="hadir">Sudah hadir</option>
+    </select>
+    <select id="lihat" aria-label="Pilih acara" title="Lihat daftar acara lain"></select>
+    <button class="btn" id="muat" type="button">↻ Muat ulang</button>
+    <button class="btn" id="cetak" type="button">🖨 Cetak</button>
+    <button class="btn" id="csv" type="button">⬇ Unduh CSV</button>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th class="no">No</th><th class="cek">Hadir</th><th>Nama</th><th>PD/Komkat/Perduki</th><th>Penugasan</th><th class="sembunyi-hp">Keterangan</th><th class="layar"></th></tr></thead>
+      <tbody id="isi"><tr><td colspan="7" class="kosong">Memuat…</td></tr></tbody>
+      <tbody class="cetak-saja" id="kosong-cetak"></tbody>
+    </table>
+  </div>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+  <section class="gs-layar">
+    <h2>Go show (datang tanpa mendaftar)</h2>
+    <p class="sub">Isi baris kosong untuk peserta yang datang tanpa mendaftar, lalu tekan Simpan. Peserta langsung tercatat hadir.</p>
+    <div class="tbl">
+      <table class="gs">
+        <thead><tr><th>Nama</th><th>PD/Komkat/Perduki</th><th>Penugasan</th><th class="aksi"></th></tr></thead>
+        <tbody id="gs-isi"></tbody>
+      </table>
+    </div>
+    <p style="margin-top:10px"><button class="btn" id="gs-tambah" type="button">+ Tambah baris</button>
+      <label style="display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-left:10px">Baris kosong saat cetak
+        <input id="n-cetak" type="number" min="0" max="80" value="15" style="width:70px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)"></label></p>
+  </section>
+
+  <details class="atur" id="atur" hidden>
+    <summary>Pengaturan acara (admin)</summary>
+    <label for="a-nama">Nama acara</label>
+    <input id="a-nama" type="text" maxlength="150">
+    <label for="a-tgl">Tanggal / waktu (bebas, mis. Sabtu, 9 Januari 2027 · 09.00 WIB)</label>
+    <input id="a-tgl" type="text" maxlength="150">
+    <label style="display:flex;gap:8px;align-items:center"><input id="a-buka" type="checkbox" style="width:18px;height:18px"> Form pendaftaran dibuka</label>
+    <p class="sub">Mengganti nama acara = memulai daftar baru. Data acara sebelumnya tetap tersimpan dan muncul lagi bila namanya dikembalikan persis sama.</p>
+    <button class="btn utama" id="a-simpan" type="button">Simpan pengaturan</button>
+    <p class="msg" id="a-msg"></p>
+  </details>
+</main>
+<datalist id="daftar-unit"></datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../config.js?v=202612160947"></script>
+<script>
+(function () {
+  'use strict';
+  var UNIT = ["Hati Kudus - Kramat", "Kristus Raja - Pejompongan", "St. Theresia Malam - Menteng", "Marcella St. Theresia Pagi - Menteng", "St. Ignatius Loyola - Jalan Malang", "St. Maria Diangkat ke Surga - Katedral", "St. Paskalis Malam - Cempaka Putih", "St. Faustina Pagi - Cempaka Putih", "St. Fransiskus Xaverius - Tanjung Priok", "Golgota Stella Maris - Pluit", "Haleluya St. Lukas - Sunter", "Salib Suci - Cilincing", "St. Alfonsus - Pademangan", "St. Yakobus Malam - Kelapa Gading", "St. Yakobus Pagi - Kelapa Gading", "St. Yakobus Lansia - Kelapa Gading", "Don Bosco - Danau Sunter", "Regina Caeli - Pantai Indah Kapuk", "Gema Cinta St. Fransiskus Asisi - Tebet", "Gratia Plena Malam - Blok Q", "Keluarga Kudus - Pasar Minggu", "Ratu Rosari - Jagakarsa", "Sedes Sapientiae Pagi - Blok Q", "St. Stefanus Malam - Cilandak", "St. Stefanus Pagi - Cilandak", "St. Yohanes Penginjil - Blok B", "Maria Bunda Penolong Abadi Malam - Rawamangun", "Maria Bunda Pemersatu Pagi - Rawamangun", "Sabda Allah St. Yoseph - Matraman", "St. Aloysius Gonzaga - Cijantung", "St. Anna - Duren Sawit", "St. Gabriel - Pulo Gebang", "St. Robertus Bellarminus - Cililitan", "Duc in Altum - Cilangkap", "St. Antonius Padua - Bidaracina", "St. Bonaventura - Pulomas", "Bunda Hati Kudus - Kemakmuran", "Damai Kristus - Kampung Duri", "Kristus Salvator Malam - Slipi", "Kristus Salvator Pagi - Slipi", "Maria Bunda Perantara - Cideng", "St. Maria De Fatima - Toasebio", "St. Petrus & Paulus - Mangga Besar", "Bethlehem - Bojong Indah", "Maria Bunda Karmel - Tomang", "Maria Kusuma Karmel - Meruya", "Maria Mater Carmeli - Tomang", "St. Maria Imakulata - Kalideres", "St. Fransiskus Asisi - Tomang", "St. Andreas - Kedoya", "St. Kristoforus - Grogol", "St. Matias Rasul - Kosambi Baru", "St. Philipus Rasul - Kapuk", "St. Thomas Rasul - Bojong Indah", "Trinitas - Cengkareng", "Kalvari - Lubang Buaya", "St. Albertus - Harapan Indah", "St. Arnoldus Janssen - Bekasi", "St. Bartolomeus - Taman Galaxi", "St. Clara - Bekasi Utara", "St. Leo Agung - Jatiwaringin", "Ibu Teresa - Cikarang", "St. Yohanes Salib - Kampung Sawah", "Sinar Sabda Allah - Kranji", "St. Stanislaus Kostka - Kranggan", "St. Agustinus - Karawaci", "St. Bernadet - Pinang", "St. Helena - Curug", "St. Odilia - Citra Raya", "St. Perawan Maria Tak Bernoda - Tangerang", "St. Gregorius Agung - Kotabumi", "PW Brigita - Suvarna", "Yoselina - Pinang", "Rasul Barnabas - Pamulang", "St. Laurensius - Alam Sutera", "St. Maria Regina - Bintaro Jaya", "St. Matius Penginjil - Bintaro", "St. Monica - Serpong", "St. Nikodemus - Ciputat", "Beatus Sum - Villa Melati Mas", "Amazing Grace - Komunitas", "Efata - Komunitas", "Fons Vitae - Komunitas", "Gratia - Komunitas", "Kairos - Komunitas", "Keluarga Kasih Yesus - Komunitas", "Keluarga Kudus Allah - Komunitas", "Maria Yoseph - Komunitas", "Project 37 - Komunitas", "Bintang Efrata - Komunitas", "Familia Benedicta - Komunitas", "St. Thomas - Komunitas", "Emanuel - Pluit - Kategorial", "Gloria - Kategorial", "St. Lukas (Medis) - Kategorial", "Mateo Ricci - Kategorial", "Elizabeth Ministry - Kategorial", "Perduki Chapter Barat", "Perduki Chapter Bekasi", "Perduki Chapter Profesional Muda", "Perduki Chapter Pusat", "Perduki Chapter Selatan 1", "Perduki Chapter Selatan 2", "Perduki Chapter Tangerang", "Perduki Chapter Timur", "Perduki Chapter Utara 1", "Perduki Chapter Utara 2"];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var sb = null, DATA = { acara: {}, baris: [], admin: false }, sibuk = false, LIHAT = '';
+  var dl = $('daftar-unit');
+  UNIT.forEach(function (u) { var o = document.createElement('option'); o.value = u; dl.appendChild(o); });
+  var urlDaftar = new URL('../', location.href).href;
+  $('url-daftar').textContent = urlDaftar;
+
+  function msg(id, t, k) { var m = $(id); m.textContent = t || ''; m.className = 'msg' + (k ? ' ' + k : ''); }
+  function jam(iso) { try { return new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).replace(':', '.'); } catch (e) { return ''; } }
+  function kunci(s) { return String(s || '').toLowerCase(); }
+
+  async function muat(diam) {
+    if (sibuk) return;
+    sibuk = true;
+    try {
+      var r = await sb.rpc('presensi_data', { p_acara: LIHAT || null });
+      if (r.error) throw r.error;
+      DATA = r.data || DATA;
+      tampil();
+      if (!diam) msg('msg', '');
+    } catch (e) {
+      msg('msg', 'Gagal memuat data: ' + (e.message || e) + '. Pastikan SQL presensi sudah dijalankan.', 'err');
+    }
+    sibuk = false;
+  }
+
+  function tampil() {
+    var a = DATA.acara || {}, B = DATA.baris || [];
+    var dilihat = DATA.dilihat || a.nama || '';
+    $('judul').textContent = 'Presensi: ' + dilihat;
+    $('tgl').textContent = DATA.aktif === false ? '' : (a.tanggal || '');
+    $('lama').hidden = DATA.aktif !== false;
+    $('lama').textContent = 'Anda sedang melihat acara sebelumnya. Acara yang sedang dibuka: ' + (a.nama || '-') + '.';
+    var sel = $('lihat'), opsi = (DATA.daftar_acara || []);
+    if (sel.dataset.isi !== JSON.stringify(opsi)) {
+      sel.innerHTML = opsi.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
+      sel.dataset.isi = JSON.stringify(opsi);
+    }
+    sel.value = dilihat;
+    document.title = 'Presensi ' + (a.nama || '') + ' - BPK PKK KAJ';
+    $('status-daftar').innerHTML = a.buka ? '<span class="tag" style="background:#d6f5e3">Pendaftaran dibuka</span>' : '<span class="tag" style="background:#f3d6d8">Pendaftaran ditutup</span>';
+    var hadir = B.filter(function (x) { return x.hadir; }).length;
+    $('s-daftar').textContent = B.filter(function (x) { return x.sumber !== 'go show'; }).length;
+    $('s-hadir').textContent = hadir;
+    $('s-gs').textContent = B.filter(function (x) { return x.sumber === 'go show'; }).length;
+    $('s-belum').textContent = B.length - hadir;
+
+    var q = kunci($('cari').value.trim()), ft = $('f-tugas').value, fs = $('f-status').value;
+    var L = B.filter(function (x) {
+      if (ft && x.tugas !== ft) return false;
+      if (fs === 'belum' && x.hadir) return false;
+      if (fs === 'hadir' && !x.hadir) return false;
+      return !q || kunci(x.nama).indexOf(q) >= 0 || kunci(x.unit).indexOf(q) >= 0;
+    });
+    $('isi').innerHTML = L.length ? L.map(function (x, i) {
+      var ket = (x.sumber === 'go show' ? '<span class="tag">Go show</span> ' : '') + (x.hadir && x.hadir_pada ? 'hadir ' + jam(x.hadir_pada) : '');
+      return '<tr class="' + (x.hadir ? 'hadir' : '') + '"><td class="no">' + (i + 1) + '</td>' +
+        '<td class="cek"><input type="checkbox" data-id="' + x.id + '"' + (x.hadir ? ' checked' : '') + ' aria-label="Hadir: ' + esc(x.nama) + '"></td>' +
+        '<td>' + esc(x.nama) + '</td><td>' + esc(x.unit) + '</td><td>' + esc(x.tugas) + '</td>' +
+        '<td class="ket sembunyi-hp">' + ket + '</td>' +
+        '<td class="layar"><button class="hps" type="button" data-hapus="' + x.id + '" title="Hapus ' + esc(x.nama) + '" aria-label="Hapus ' + esc(x.nama) + '">✕</button></td></tr>';
+    }).join('') : '<tr><td colspan="7" class="kosong">' + (B.length ? 'Tidak ada yang cocok dengan pencarian.' : 'Belum ada pendaftar. Bagikan link form pendaftaran di atas.') + '</td></tr>';
+
+    var n = Math.max(0, Math.min(80, +$('n-cetak').value || 0)), h = '';
+    for (var k = 1; k <= n; k++) h += '<tr><td class="no">' + (k === 1 ? 'Go show' : '') + '</td><td class="cek"></td><td style="height:30px"></td><td></td><td></td><td class="sembunyi-hp"></td></tr>';
+    $('kosong-cetak').innerHTML = h;
+
+    if (DATA.admin) {
+      $('atur').hidden = false;
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#atur')) return;
+      $('a-nama').value = a.nama || ''; $('a-tgl').value = a.tanggal || ''; $('a-buka').checked = !!a.buka;
+    }
+  }
+
+  $('isi').addEventListener('change', async function (e) {
+    var c = e.target.closest('input[data-id]'); if (!c) return;
+    var id = +c.dataset.id, v = c.checked, x = DATA.baris.find(function (b) { return b.id === id; });
+    c.disabled = true;
+    var r = await sb.rpc('presensi_centang', { p_id: id, p_hadir: v });
+    c.disabled = false;
+    if (r.error) { c.checked = !v; msg('msg', 'Gagal menyimpan: ' + r.error.message, 'err'); return; }
+    if (x) { x.hadir = v; x.hadir_pada = v ? new Date().toISOString() : null; }
+    tampil();
+    msg('msg', (x ? x.nama : 'Peserta') + (v ? ' dicatat hadir.' : ' dibatalkan hadirnya.'), 'ok');
+  });
+
+  $('isi').addEventListener('click', async function (e) {
+    var b = e.target.closest('button[data-hapus]'); if (!b) return;
+    var id = +b.dataset.hapus, x = DATA.baris.find(function (r) { return r.id === id; });
+    if (!window.confirm('Hapus ' + (x ? x.nama + ' (' + x.unit + ')' : 'baris ini') + ' dari daftar?')) return;
+    var r = await sb.rpc('presensi_hapus', { p_id: id });
+    if (r.error) { msg('msg', 'Gagal menghapus: ' + r.error.message, 'err'); return; }
+    DATA.baris = DATA.baris.filter(function (r) { return r.id !== id; });
+    tampil(); msg('msg', 'Baris dihapus.', 'ok');
+  });
+
+  $('lihat').addEventListener('change', function () { LIHAT = this.value; muat(false); });
+  ['cari', 'f-tugas', 'f-status', 'n-cetak'].forEach(function (id) { $(id).addEventListener('input', tampil); });
+  $('muat').addEventListener('click', function () { muat(false); });
+  $('cetak').addEventListener('click', function () { $('cari').value = ''; $('f-status').value = ''; tampil(); window.print(); });
+  $('salin').addEventListener('click', function () {
+    (navigator.clipboard ? navigator.clipboard.writeText(urlDaftar) : Promise.reject()).then(function () { $('salin').textContent = 'Tersalin ✓'; setTimeout(function () { $('salin').textContent = 'Salin link'; }, 2000); }, function () { window.prompt('Salin link ini:', urlDaftar); });
+  });
+  $('csv').addEventListener('click', function () {
+    var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
+    var rows = [['No', 'Nama', 'PD/Komkat/Perduki', 'Penugasan', 'Sumber', 'Hadir', 'Jam hadir', 'Dicatat oleh', 'Waktu daftar']];
+    (DATA.baris || []).forEach(function (x, i) {
+      rows.push([i + 1, x.nama, x.unit, x.tugas, x.sumber, x.hadir ? 'Ya' : 'Tidak', x.hadir_pada ? jam(x.hadir_pada) : '', x.dicatat || '', x.dibuat ? new Date(x.dibuat).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) : '']);
+    });
+    var blob = new Blob(['﻿' + rows.map(function (r) { return r.map(q).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Presensi ' + String(DATA.dilihat || (DATA.acara || {}).nama || 'acara').replace(/[^\w\s.-]+/g, '').trim() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // --- Go show ---
+  function barisGS() {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><input type="text" class="g-n" maxlength="100" placeholder="Nama" aria-label="Nama"></td>' +
+      '<td><input type="text" class="g-u" maxlength="120" list="daftar-unit" placeholder="PD/Komkat/Perduki" aria-label="PD/Komkat/Perduki"></td>' +
+      '<td><select class="g-t" aria-label="Penugasan"><option value="">Pilih…</option><option>Koordinator</option><option>BPK Harian/Inti</option></select></td>' +
+      '<td class="aksi"><button class="btn utama g-s" type="button">Simpan</button></td>';
+    $('gs-isi').appendChild(tr);
+  }
+  for (var i = 0; i < 5; i++) barisGS();
+  $('gs-tambah').addEventListener('click', barisGS);
+  $('gs-isi').addEventListener('click', async function (e) {
+    var b = e.target.closest('.g-s'); if (!b) return;
+    var tr = b.closest('tr'), n = tr.querySelector('.g-n').value.trim(), u = tr.querySelector('.g-u').value.trim(), t = tr.querySelector('.g-t').value;
+    if (n.length < 2 || u.length < 2 || !t) { msg('msg', 'Baris go show: isi nama, PD/Komkat/Perduki, dan penugasan.', 'err'); return; }
+    b.disabled = true;
+    var r = await sb.rpc('presensi_go_show', { p_nama: n, p_unit: u, p_tugas: t, p_acara: DATA.dilihat || null });
+    b.disabled = false;
+    if (r.error || !(r.data && r.data.ok)) { msg('msg', 'Gagal menyimpan go show' + (r.error ? ': ' + r.error.message : '.'), 'err'); return; }
+    tr.querySelectorAll('input').forEach(function (x) { x.value = ''; }); tr.querySelector('select').value = '';
+    msg('msg', n + ' dicatat hadir (go show).', 'ok');
+    await muat(true);
+  });
+
+  // --- Pengaturan acara (admin) ---
+  $('a-simpan').addEventListener('click', async function () {
+    var r = await sb.rpc('atur_acara', { p_nama: $('a-nama').value, p_tanggal: $('a-tgl').value, p_buka: $('a-buka').checked });
+    if (r.error) { msg('a-msg', 'Gagal: ' + r.error.message, 'err'); return; }
+    msg('a-msg', 'Tersimpan.', 'ok'); LIHAT = '';
+    await muat(true);
+  });
+
+  // --- Login panitia ---
+  var C = window.BPK_PRESENSI || {};
+  sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { storageKey: 'bpk-presensi-auth', persistSession: true, autoRefreshToken: true } });
+  var jalan = false;
+  async function masukHalaman(user) {
+    $('masuk').hidden = true; $('utama').hidden = false; $('akun').hidden = false; msg('m-msg', '');
+    $('akun-email').textContent = user.email || '';
+    await muat(false);
+    if (!jalan) {
+      jalan = true;
+      setInterval(function () {
+        var a = document.activeElement;
+        if (document.visibilityState === 'visible' && !(a && a.closest && (a.closest('#gs-isi') || a.closest('#atur')))) muat(true);
+      }, 30000);
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') muat(true); });
+    }
+  }
+  function layarMasuk(pesan) { $('utama').hidden = true; $('akun').hidden = true; $('masuk').hidden = false; msg('m-msg', pesan || '', pesan ? 'err' : ''); }
+  $('f-masuk').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    msg('m-msg', 'Memeriksa…');
+    var r = await sb.auth.signInWithPassword({ email: $('m-email').value.trim(), password: $('m-sandi').value });
+    if (r.error) { msg('m-msg', /invalid/i.test(r.error.message) ? 'Email atau kata sandi salah.' : r.error.message, 'err'); return; }
+    var c = await sb.rpc('boleh_presensi');
+    if (c.error || !c.data) { await sb.auth.signOut({ scope: 'local' }); msg('m-msg', 'Akun ini belum terdaftar sebagai panitia. Hubungi admin.', 'err'); return; }
+    $('m-sandi').value = '';
+    masukHalaman((r.data && (r.data.user || (r.data.session || {}).user)) || {});
+  });
+  $('keluar').addEventListener('click', async function () { await sb.auth.signOut({ scope: 'local' }); location.reload(); });
+  if (!C.SUPABASE_URL || /ISI_/.test(C.SUPABASE_URL)) { layarMasuk('config.js belum diisi alamat & kunci Supabase.'); return; }
+  sb.auth.getSession().then(async function (s) {
+    var ses = s.data && s.data.session;
+    if (!ses) { layarMasuk(); return; }
+    var c = await sb.rpc('boleh_presensi');
+    if (c.error || !c.data) { layarMasuk('Akun ini belum terdaftar sebagai panitia.'); return; }
+    masukHalaman(ses.user);
+  });
+})();
+</script>
+</body>
+</html>

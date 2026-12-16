@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran - BPK PKK KAJ</title>
+<link rel="icon" type="image/png" sizes="64x64" href="https://infobpk.github.io/Info-BPK/favicon.png">
+<link rel="apple-touch-icon" href="https://infobpk.github.io/Info-BPK/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c0d);--ink:light-dark(#1d1012,#f6eded);--mute:light-dark(#6d5a5c,#b9a5a7);--line:light-dark(#eadfe0,#3a2427);--soft:light-dark(#fbf3f3,#221315);--gold:#c9a227;--red:light-dark(#b3121f,#e2434f);--ok:light-dark(#067647,#4ad08a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px max(5vw,16px) 90px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 24px;max-width:70ch}
+.atas{background:#1d1012;color:#fff;padding:0 max(5vw,16px)}
+.atas .in{max-width:1120px;margin:0 auto;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.atas b{color:var(--gold)}
+.atas a,.atas button{color:#f3e6e7;font-weight:600;font-size:14px;font-family:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+.atas button:hover,.atas a:hover{color:#fff;text-decoration:underline}
+
+.wrap{max-width:640px}
+.kartu{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:22px;background:var(--bg)}
+.acara{margin:0 0 4px;font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15}
+.tgl{color:var(--mute);margin:0 0 18px}
+label,legend{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+fieldset{border:0;margin:0;padding:0}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+input[type=text]:focus{outline:3px solid var(--gold);outline-offset:1px}
+.pil{display:grid;gap:8px}
+.pil label{margin:0;display:flex;gap:10px;align-items:center;font-weight:600;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer}
+.pil input{width:18px;height:18px;accent-color:#b3121f}
+.bantu{font-size:13px;color:var(--mute);margin:4px 0 0}
+button{font:inherit;cursor:pointer}
+.kirim{margin-top:22px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:16px}
+.kirim:disabled{opacity:.55;cursor:default}
+.pesan{margin-top:14px;font-size:15px;min-height:22px}
+.pesan.ok{color:var(--ok)}.pesan.err{color:var(--red)}
+.selesai{text-align:center;padding:10px 0}
+.selesai .cek{font-size:44px;line-height:1}
+.selesai h2{margin:8px 0 4px}
+.lagi{margin-top:14px;min-height:42px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="atas"><div class="in"><span><b>BPK PKK KAJ</b> · Pendaftaran</span></div></header>
+<main class="wrap">
+  <div class="kartu">
+    <p class="gk" style="margin:0 0 6px;color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Form Pendaftaran</p>
+    <h1 class="acara" id="acara">Memuat…</h1>
+    <p class="tgl" id="tgl"></p>
+
+    <form id="f" novalidate hidden>
+      <label for="nama">1. Nama Anda</label>
+      <input id="nama" type="text" autocomplete="name" maxlength="100" required>
+
+      <label for="unit">2. Nama PD/Komkat/Perduki</label>
+      <input id="unit" type="text" list="daftar-unit" maxlength="120" autocomplete="off" required>
+      <datalist id="daftar-unit"></datalist>
+      <p class="bantu">Ketik beberapa huruf lalu pilih dari daftar, atau tulis sendiri bila tidak ada.</p>
+
+      <fieldset>
+        <legend>3. Pilih penugasan</legend>
+        <div class="pil">
+          <label><input type="radio" name="tugas" value="Koordinator"> Koordinator</label>
+          <label><input type="radio" name="tugas" value="BPK Harian/Inti"> BPK Harian/Inti</label>
+        </div>
+      </fieldset>
+
+      <button class="kirim" id="kirim" type="submit">Daftar</button>
+      <p class="pesan" id="pesan" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="selesai" id="selesai" hidden>
+      <div class="cek" aria-hidden="true">✅</div>
+      <h2>Terima kasih, pendaftaran tercatat</h2>
+      <p class="tgl" id="ringkas"></p>
+      <button class="lagi" id="lagi" type="button">Daftarkan orang lain</button>
+    </div>
+
+    <p class="pesan err" id="tutup" hidden>Pendaftaran untuk acara ini sudah ditutup.</p>
+  </div>
+</main>
+<script src="config.js?v=202612160947"></script>
+<script>
+(function () {
+  'use strict';
+  var UNIT = ["Hati Kudus - Kramat", "Kristus Raja - Pejompongan", "St. Theresia Malam - Menteng", "Marcella St. Theresia Pagi - Menteng", "St. Ignatius Loyola - Jalan Malang", "St. Maria Diangkat ke Surga - Katedral", "St. Paskalis Malam - Cempaka Putih", "St. Faustina Pagi - Cempaka Putih", "St. Fransiskus Xaverius - Tanjung Priok", "Golgota Stella Maris - Pluit", "Haleluya St. Lukas - Sunter", "Salib Suci - Cilincing", "St. Alfonsus - Pademangan", "St. Yakobus Malam - Kelapa Gading", "St. Yakobus Pagi - Kelapa Gading", "St. Yakobus Lansia - Kelapa Gading", "Don Bosco - Danau Sunter", "Regina Caeli - Pantai Indah Kapuk", "Gema Cinta St. Fransiskus Asisi - Tebet", "Gratia Plena Malam - Blok Q", "Keluarga Kudus - Pasar Minggu", "Ratu Rosari - Jagakarsa", "Sedes Sapientiae Pagi - Blok Q", "St. Stefanus Malam - Cilandak", "St. Stefanus Pagi - Cilandak", "St. Yohanes Penginjil - Blok B", "Maria Bunda Penolong Abadi Malam - Rawamangun", "Maria Bunda Pemersatu Pagi - Rawamangun", "Sabda Allah St. Yoseph - Matraman", "St. Aloysius Gonzaga - Cijantung", "St. Anna - Duren Sawit", "St. Gabriel - Pulo Gebang", "St. Robertus Bellarminus - Cililitan", "Duc in Altum - Cilangkap", "St. Antonius Padua - Bidaracina", "St. Bonaventura - Pulomas", "Bunda Hati Kudus - Kemakmuran", "Damai Kristus - Kampung Duri", "Kristus Salvator Malam - Slipi", "Kristus Salvator Pagi - Slipi", "Maria Bunda Perantara - Cideng", "St. Maria De Fatima - Toasebio", "St. Petrus & Paulus - Mangga Besar", "Bethlehem - Bojong Indah", "Maria Bunda Karmel - Tomang", "Maria Kusuma Karmel - Meruya", "Maria Mater Carmeli - Tomang", "St. Maria Imakulata - Kalideres", "St. Fransiskus Asisi - Tomang", "St. Andreas - Kedoya", "St. Kristoforus - Grogol", "St. Matias Rasul - Kosambi Baru", "St. Philipus Rasul - Kapuk", "St. Thomas Rasul - Bojong Indah", "Trinitas - Cengkareng", "Kalvari - Lubang Buaya", "St. Albertus - Harapan Indah", "St. Arnoldus Janssen - Bekasi", "St. Bartolomeus - Taman Galaxi", "St. Clara - Bekasi Utara", "St. Leo Agung - Jatiwaringin", "Ibu Teresa - Cikarang", "St. Yohanes Salib - Kampung Sawah", "Sinar Sabda Allah - Kranji", "St. Stanislaus Kostka - Kranggan", "St. Agustinus - Karawaci", "St. Bernadet - Pinang", "St. Helena - Curug", "St. Odilia - Citra Raya", "St. Perawan Maria Tak Bernoda - Tangerang", "St. Gregorius Agung - Kotabumi", "PW Brigita - Suvarna", "Yoselina - Pinang", "Rasul Barnabas - Pamulang", "St. Laurensius - Alam Sutera", "St. Maria Regina - Bintaro Jaya", "St. Matius Penginjil - Bintaro", "St. Monica - Serpong", "St. Nikodemus - Ciputat", "Beatus Sum - Villa Melati Mas", "Amazing Grace - Komunitas", "Efata - Komunitas", "Fons Vitae - Komunitas", "Gratia - Komunitas", "Kairos - Komunitas", "Keluarga Kasih Yesus - Komunitas", "Keluarga Kudus Allah - Komunitas", "Maria Yoseph - Komunitas", "Project 37 - Komunitas", "Bintang Efrata - Komunitas", "Familia Benedicta - Komunitas", "St. Thomas - Komunitas", "Emanuel - Pluit - Kategorial", "Gloria - Kategorial", "St. Lukas (Medis) - Kategorial", "Mateo Ricci - Kategorial", "Elizabeth Ministry - Kategorial", "Perduki Chapter Barat", "Perduki Chapter Bekasi", "Perduki Chapter Profesional Muda", "Perduki Chapter Pusat", "Perduki Chapter Selatan 1", "Perduki Chapter Selatan 2", "Perduki Chapter Tangerang", "Perduki Chapter Timur", "Perduki Chapter Utara 1", "Perduki Chapter Utara 2"];
+  var C = window.BPK_PRESENSI || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var dl = $('daftar-unit');
+  UNIT.forEach(function (u) { var o = document.createElement('option'); o.value = u; dl.appendChild(o); });
+
+  function rpc(fn, args) {
+    return fetch(C.SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: C.SUPABASE_KEY },
+      body: JSON.stringify(args || {})
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function pesan(t, jenis) { var p = $('pesan'); p.textContent = t; p.className = 'pesan' + (jenis ? ' ' + jenis : ''); }
+
+  rpc('info_acara').then(function (a) {
+    $('acara').textContent = a.nama || 'Pendaftaran';
+    $('tgl').textContent = a.tanggal || '';
+    document.title = 'Pendaftaran ' + (a.nama || '') + ' - BPK PKK KAJ';
+    if (a.buka) $('f').hidden = false; else $('tutup').hidden = false;
+  }).catch(function () {
+    $('acara').textContent = 'Pendaftaran';
+    $('tutup').hidden = false;
+    $('tutup').textContent = 'Form belum bisa dimuat. Periksa koneksi internet, lalu muat ulang halaman ini.';
+  });
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nama = $('nama').value.trim(), unit = $('unit').value.trim();
+    var t = document.querySelector('input[name=tugas]:checked');
+    if (nama.length < 2) { pesan('Isi nama Anda.', 'err'); $('nama').focus(); return; }
+    if (unit.length < 2) { pesan('Isi nama PD/Komkat/Perduki.', 'err'); $('unit').focus(); return; }
+    if (!t) { pesan('Pilih penugasan.', 'err'); return; }
+    $('kirim').disabled = true; pesan('Mengirim…');
+    rpc('daftar_hadir', { p_nama: nama, p_unit: unit, p_tugas: t.value }).then(function (h) {
+      $('kirim').disabled = false;
+      if (h && h.ok) {
+        $('f').hidden = true; $('selesai').hidden = false;
+        $('ringkas').textContent = nama + ' · ' + unit + ' · ' + t.value;
+        pesan('');
+      } else if (h && h.alasan === 'sudah') {
+        pesan('Nama ini sudah terdaftar untuk ' + unit + '. Tidak perlu mendaftar lagi.', 'ok');
+      } else if (h && h.alasan === 'tutup') {
+        $('f').hidden = true; $('tutup').hidden = false;
+      } else {
+        pesan('Isian belum lengkap atau tidak sesuai. Periksa lagi.', 'err');
+      }
+    }).catch(function () {
+      $('kirim').disabled = false;
+      pesan('Gagal mengirim. Periksa koneksi internet, lalu coba lagi.', 'err');
+    });
+  });
+
+  $('lagi').addEventListener('click', function () {
+    $('f').reset(); $('selesai').hidden = true; $('f').hidden = false; pesan(''); $('nama').focus();
+  });
+})();
+</script>
+</body>
+</html>
