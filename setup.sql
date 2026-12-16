@@ -245,3 +245,13 @@ end $$;
 revoke all on function public.daftar_hadir(text, text, text, text), public.presensi_go_show(text, text, text, text, text) from public;
 grant execute on function public.daftar_hadir(text, text, text, text) to anon, authenticated;
 grant execute on function public.presensi_go_show(text, text, text, text, text) to authenticated;
+
+-- Menghapus baris pendaftar: khusus admin
+create or replace function public.presensi_hapus(p_id bigint)
+returns void language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not coalesce((select p.admin from public.panitia p where p.user_id = auth.uid()), false) then
+    raise exception 'khusus admin';
+  end if;
+  delete from public.pendaftaran where id = p_id;
+end $$;

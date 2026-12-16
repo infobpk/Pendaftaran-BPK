@@ -68,6 +68,7 @@ button{font:inherit;cursor:pointer}
 
       <label for="kel">2. Dekenat/Komunitas/Kategorial/Perduki</label>
       <select id="kel" required><option value="">Pilih…</option></select>
+      <input id="kel-lain" type="text" maxlength="60" placeholder="Tulis nama dekenat/komunitas/kategorial" hidden style="margin-top:8px">
 
       <label for="unit">3. Nama PD/Komkat/Perduki</label>
       <select id="unit" required disabled><option value="">Pilih nomor 2 dulu…</option></select>
@@ -104,16 +105,20 @@ button{font:inherit;cursor:pointer}
   var $ = function (id) { return document.getElementById(id); };
   var LAIN = '__lain__';
   Object.keys(KEL).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = k; $('kel').appendChild(o); });
+  (function () { var o = document.createElement('option'); o.value = LAIN; o.textContent = 'Lainnya (tulis sendiri)'; $('kel').appendChild(o); })();
   $('kel').addEventListener('change', function () {
-    var u = $('unit'), k = this.value;
+    var u = $('unit'), k = this.value, kLain = k === LAIN;
+    $('kel-lain').hidden = !kLain; if (!kLain) $('kel-lain').value = ''; else $('kel-lain').focus();
     u.innerHTML = '<option value="">' + (k ? 'Pilih…' : 'Pilih nomor 2 dulu…') + '</option>';
     (KEL[k] || []).forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; u.appendChild(o); });
     if (k) { var o = document.createElement('option'); o.value = LAIN; o.textContent = 'Lainnya (tulis sendiri)'; u.appendChild(o); }
     u.disabled = !k; $('unit-lain').hidden = true; $('unit-lain').value = '';
+    if (kLain) { u.value = LAIN; u.hidden = true; $('unit-lain').hidden = false; } else { u.hidden = false; }
   });
   $('unit').addEventListener('change', function () {
     var lain = this.value === LAIN; $('unit-lain').hidden = !lain; if (lain) $('unit-lain').focus();
   });
+  function kelDipilih() { var v = $('kel').value; return v === LAIN ? $('kel-lain').value.trim() : v; }
   function unitDipilih() { var v = $('unit').value; return v === LAIN ? $('unit-lain').value.trim() : v; }
 
   function rpc(fn, args) {
@@ -141,10 +146,10 @@ button{font:inherit;cursor:pointer}
 
   $('f').addEventListener('submit', function (e) {
     e.preventDefault();
-    var nama = $('nama').value.trim(), kel = $('kel').value, unit = unitDipilih();
+    var nama = $('nama').value.trim(), kel = kelDipilih(), unit = unitDipilih();
     var t = document.querySelector('input[name=tugas]:checked');
     if (nama.length < 2) { pesan('Isi nama Anda.', 'err'); $('nama').focus(); return; }
-    if (!kel) { pesan('Pilih Dekenat/Komunitas/Kategorial/Perduki.', 'err'); $('kel').focus(); return; }
+    if (kel.length < 2) { pesan('Pilih atau tulis Dekenat/Komunitas/Kategorial/Perduki.', 'err'); ($('kel').value === LAIN ? $('kel-lain') : $('kel')).focus(); return; }
     if (unit.length < 2) { pesan('Pilih atau tulis nama PD/Komkat/Perduki.', 'err'); ($('unit').value === LAIN ? $('unit-lain') : $('unit')).focus(); return; }
     if (!t) { pesan('Pilih Anda mendaftar sebagai apa.', 'err'); return; }
     $('kirim').disabled = true; pesan('Mengirim…');
