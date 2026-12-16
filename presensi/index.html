@@ -103,9 +103,9 @@ details.atur input[type=text]{width:100%}
 <header class="atas"><div class="in"><span><b>BPK PKK KAJ</b> · Presensi</span><span id="akun" hidden><span id="akun-email"></span> · <button id="keluar" type="button">Keluar</button></span></div></header>
 <section class="masuk" id="masuk" hidden>
   <h1 style="font-size:24px">Masuk panitia</h1>
-  <p class="sub">Gunakan email dan kata sandi panitia.</p>
+  <p class="sub">Masukkan nama (ID) dan kata sandi Anda.</p>
   <form id="f-masuk">
-    <label for="m-email">Email</label><input id="m-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="m-email">Nama (ID)</label><input id="m-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
     <label for="m-sandi">Kata sandi</label><input id="m-sandi" type="password" autocomplete="current-password">
     <button class="btn utama" style="margin-top:16px;width:100%;min-height:44px" type="submit">Masuk</button>
     <p class="msg" id="m-msg"></p>
@@ -352,9 +352,17 @@ details.atur input[type=text]{width:100%}
   var C = window.BPK_PRESENSI || {};
   sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { storageKey: 'bpk-presensi-auth', persistSession: true, autoRefreshToken: true } });
   var jalan = false;
+  var ID_EMAIL = C.ID_EMAIL || 'info.bpkpkk.kaj+ID@gmail.com';
+  // Nama/ID -> email tersembunyi. "Budi Santoso" -> info.bpkpkk.kaj+budisantoso@gmail.com. Admin boleh tetap mengetik email.
+  function keEmail(v) { v = v.trim(); if (v.indexOf('@') >= 0) return v; return ID_EMAIL.replace('ID', v.toLowerCase().replace(/[^a-z0-9]/g, '')); }
+  function keNama(email) {
+    var m = ID_EMAIL.split('ID'), e = email || '';
+    if (m.length === 2 && e.toLowerCase().indexOf(m[0].toLowerCase()) === 0 && e.toLowerCase().slice(-m[1].length) === m[1].toLowerCase()) return e.slice(m[0].length, e.length - m[1].length);
+    return e;
+  }
   async function masukHalaman(user) {
     $('masuk').hidden = true; $('utama').hidden = false; $('akun').hidden = false; msg('m-msg', '');
-    $('akun-email').textContent = user.email || '';
+    $('akun-email').textContent = keNama(user.email);
     await muat(false);
     if (!jalan) {
       jalan = true;
@@ -369,8 +377,8 @@ details.atur input[type=text]{width:100%}
   $('f-masuk').addEventListener('submit', async function (e) {
     e.preventDefault();
     msg('m-msg', 'Memeriksa…');
-    var r = await sb.auth.signInWithPassword({ email: $('m-email').value.trim(), password: $('m-sandi').value });
-    if (r.error) { msg('m-msg', /invalid/i.test(r.error.message) ? 'Email atau kata sandi salah.' : r.error.message, 'err'); return; }
+    var r = await sb.auth.signInWithPassword({ email: keEmail($('m-email').value), password: $('m-sandi').value });
+    if (r.error) { msg('m-msg', /invalid/i.test(r.error.message) ? 'Nama (ID) atau kata sandi salah.' : r.error.message, 'err'); return; }
     var c = await sb.rpc('boleh_presensi');
     if (c.error || !c.data) { await sb.auth.signOut({ scope: 'local' }); msg('m-msg', 'Akun ini belum terdaftar sebagai panitia. Hubungi admin.', 'err'); return; }
     $('m-sandi').value = '';
