@@ -29,7 +29,10 @@ h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800
 
 button{font:inherit;cursor:pointer}
 input[type=text],select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
-.tgl{color:var(--mute);margin:0 0 4px}
+.tgl{color:var(--mute);margin:0 0 4px;white-space:pre-line}
+.subjudul{margin:0 0 4px;font-weight:700;font-style:italic;color:#9a7a12}
+.subjudul:empty{display:none}
+details.atur textarea{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
 .link{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin:8px 0 18px}
 .link code{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--ink);word-break:break-all}
 .btn{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}
@@ -105,6 +108,7 @@ details.atur input[type=text]{width:100%}
 </section>
 <main class="wrap" id="utama" hidden>
   <h1 id="judul">Presensi Kehadiran</h1>
+  <p class="subjudul" id="subjudul"></p>
   <p class="tgl" id="tgl"></p>
   <p class="lama layar" id="lama" hidden></p>
   <p class="link layar">Form pendaftaran: <code id="url-daftar"></code>
@@ -163,8 +167,10 @@ details.atur input[type=text]{width:100%}
     <summary>Pengaturan acara (admin)</summary>
     <label for="a-nama">Nama acara</label>
     <input id="a-nama" type="text" maxlength="150">
-    <label for="a-tgl">Tanggal / waktu (bebas, mis. Sabtu, 9 Januari 2027 · 09.00 WIB)</label>
-    <input id="a-tgl" type="text" maxlength="150">
+    <label for="a-sub">Sub judul (boleh kosong)</label>
+    <input id="a-sub" type="text" maxlength="150">
+    <label for="a-tgl">Keterangan: tanggal, waktu, tempat (satu baris per keterangan)</label>
+    <textarea id="a-tgl" rows="4" maxlength="500"></textarea>
     <label style="display:flex;gap:8px;align-items:center"><input id="a-buka" type="checkbox" style="width:18px;height:18px"> Form pendaftaran dibuka</label>
     <p class="sub">Mengganti nama acara = memulai daftar baru. Data acara sebelumnya tetap tersimpan dan muncul lagi bila namanya dikembalikan persis sama.</p>
     <button class="btn utama" id="a-simpan" type="button">Simpan pengaturan</button>
@@ -211,6 +217,7 @@ details.atur input[type=text]{width:100%}
     var dilihat = DATA.dilihat || a.nama || '';
     $('judul').textContent = 'Presensi: ' + dilihat;
     $('tgl').textContent = DATA.aktif === false ? '' : (a.tanggal || '');
+    $('subjudul').textContent = DATA.aktif === false ? '' : (a.subjudul || '');
     $('lama').hidden = DATA.aktif !== false;
     $('lama').textContent = 'Anda sedang melihat acara sebelumnya. Acara yang sedang dibuka: ' + (a.nama || '-') + '.';
     var sel = $('lihat'), opsi = (DATA.daftar_acara || []);
@@ -250,7 +257,7 @@ details.atur input[type=text]{width:100%}
     if (DATA.admin) {
       $('atur').hidden = false;
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#atur')) return;
-      $('a-nama').value = a.nama || ''; $('a-tgl').value = a.tanggal || ''; $('a-buka').checked = !!a.buka;
+      $('a-nama').value = a.nama || ''; $('a-tgl').value = a.tanggal || ''; $('a-sub').value = a.subjudul || ''; $('a-buka').checked = !!a.buka;
     }
   }
 
@@ -322,7 +329,7 @@ details.atur input[type=text]{width:100%}
 
   // --- Pengaturan acara (admin) ---
   $('a-simpan').addEventListener('click', async function () {
-    var r = await sb.rpc('atur_acara', { p_nama: $('a-nama').value, p_tanggal: $('a-tgl').value, p_buka: $('a-buka').checked });
+    var r = await sb.rpc('atur_acara', { p_nama: $('a-nama').value, p_tanggal: $('a-tgl').value, p_buka: $('a-buka').checked, p_subjudul: $('a-sub').value });
     if (r.error) { msg('a-msg', 'Gagal: ' + r.error.message, 'err'); return; }
     msg('a-msg', 'Tersimpan.', 'ok'); LIHAT = '';
     await muat(true);
