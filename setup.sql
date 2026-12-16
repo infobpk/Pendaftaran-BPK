@@ -196,3 +196,52 @@ revoke all on function public.atur_acara(text, text, boolean, text) from public;
 grant execute on function public.atur_acara(text, text, boolean, text) to authenticated;
 grant execute on function public.info_acara() to anon, authenticated;
 
+
+-- ---------- pertanyaan Dekenat/Komunitas/Kategorial/Perduki ----------
+alter table public.pendaftaran add column if not exists kelompok text;
+
+drop function if exists public.daftar_hadir(text, text, text);
+create or replace function public.daftar_hadir(p_nama text, p_unit text, p_tugas text, p_kelompok text default null)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare n text := btrim(regexp_replace(coalesce(p_nama, ''), '\s+', ' ', 'g'));
+        u text := btrim(regexp_replace(coalesce(p_unit, ''), '\s+', ' ', 'g'));
+        k text := nullif(btrim(coalesce(p_kelompok, '')), '');
+        a text := public.acara_aktif();
+begin
+  if coalesce((select nilai from public.pengaturan where kunci = 'pendaftaran_buka'), 'ya') <> 'ya' then
+    return jsonb_build_object('ok', false, 'alasan', 'tutup');
+  end if;
+  if length(n) < 2 or length(n) > 100 or length(u) < 2 or length(u) > 120 or length(coalesce(k, '')) > 60
+     or p_tugas not in ('Koordinator', 'BPK Harian/Inti') then
+    return jsonb_build_object('ok', false, 'alasan', 'isian');
+  end if;
+  insert into public.pendaftaran (acara, nama, unit, tugas, kelompok) values (a, n, u, p_tugas, k)
+  on conflict (acara, lower(nama), lower(unit)) do nothing;
+  if not found then return jsonb_build_object('ok', false, 'alasan', 'sudah'); end if;
+  return jsonb_build_object('ok', true, 'acara', a);
+end $$;
+
+drop function if exists public.presensi_go_show(text, text, text, text);
+create or replace function public.presensi_go_show(p_nama text, p_unit text, p_tugas text, p_acara text default null, p_kelompok text default null)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare n text := btrim(regexp_replace(coalesce(p_nama, ''), '\s+', ' ', 'g'));
+        u text := btrim(regexp_replace(coalesce(p_unit, ''), '\s+', ' ', 'g'));
+        k text := nullif(btrim(coalesce(p_kelompok, '')), '');
+        a text := coalesce(nullif(btrim(p_acara), ''), public.acara_aktif());
+        e text := (select email from auth.users where id = auth.uid());
+begin
+  if not public.boleh_presensi() then raise exception 'tidak punya akses presensi'; end if;
+  if length(n) < 2 or length(u) < 2 or p_tugas not in ('Koordinator', 'BPK Harian/Inti') then
+    return jsonb_build_object('ok', false, 'alasan', 'isian');
+  end if;
+  insert into public.pendaftaran (acara, nama, unit, tugas, kelompok, sumber, hadir, hadir_pada, dicatat)
+  values (a, n, u, p_tugas, k, 'go show', true, now(), e)
+  on conflict (acara, lower(nama), lower(unit))
+  do update set hadir = true, hadir_pada = coalesce(public.pendaftaran.hadir_pada, now()), dicatat = e,
+                kelompok = coalesce(public.pendaftaran.kelompok, excluded.kelompok);
+  return jsonb_build_object('ok', true);
+end $$;
+
+revoke all on function public.daftar_hadir(text, text, text, text), public.presensi_go_show(text, text, text, text, text) from public;
+grant execute on function public.daftar_hadir(text, text, text, text) to anon, authenticated;
+grant execute on function public.presensi_go_show(text, text, text, text, text) to authenticated;

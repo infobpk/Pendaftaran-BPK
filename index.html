@@ -33,8 +33,8 @@ h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:800
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 label,legend{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
 fieldset{border:0;margin:0;padding:0}
-input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
-input[type=text]:focus{outline:3px solid var(--gold);outline-offset:1px}
+input[type=text],select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+input[type=text]:focus,select:focus{outline:3px solid var(--gold);outline-offset:1px}
 .pil{display:grid;gap:8px}
 .pil label{margin:0;display:flex;gap:10px;align-items:center;font-weight:600;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer}
 .pil input{width:18px;height:18px;accent-color:#b3121f}
@@ -66,15 +66,17 @@ button{font:inherit;cursor:pointer}
       <label for="nama">1. Nama Anda</label>
       <input id="nama" type="text" autocomplete="name" maxlength="100" required>
 
-      <label for="unit">2. Nama PD/Komkat/Perduki</label>
-      <input id="unit" type="text" list="daftar-unit" maxlength="120" autocomplete="off" required>
-      <datalist id="daftar-unit"></datalist>
-      <p class="bantu">Ketik beberapa huruf lalu pilih dari daftar, atau tulis sendiri bila tidak ada.</p>
+      <label for="kel">2. Dekenat/Komunitas/Kategorial/Perduki</label>
+      <select id="kel" required><option value="">Pilih…</option></select>
+
+      <label for="unit">3. Nama PD/Komkat/Perduki</label>
+      <select id="unit" required disabled><option value="">Pilih nomor 2 dulu…</option></select>
+      <input id="unit-lain" type="text" maxlength="120" placeholder="Tulis nama PD/Komkat/Perduki" hidden style="margin-top:8px">
 
       <fieldset>
-        <legend>3. Pilih penugasan</legend>
+        <legend>4. Mendaftar sebagai</legend>
         <div class="pil">
-          <label><input type="radio" name="tugas" value="Koordinator"> Koordinator</label>
+          <label><input type="radio" name="tugas" value="Koordinator"> Koordinator Dekenat/PD/Komkat/Perduki</label>
           <label><input type="radio" name="tugas" value="BPK Harian/Inti"> BPK Harian/Inti</label>
         </div>
       </fieldset>
@@ -97,11 +99,22 @@ button{font:inherit;cursor:pointer}
 <script>
 (function () {
   'use strict';
-  var UNIT = ["Hati Kudus - Kramat", "Kristus Raja - Pejompongan", "St. Theresia Malam - Menteng", "Marcella St. Theresia Pagi - Menteng", "St. Ignatius Loyola - Jalan Malang", "St. Maria Diangkat ke Surga - Katedral", "St. Paskalis Malam - Cempaka Putih", "St. Faustina Pagi - Cempaka Putih", "St. Fransiskus Xaverius - Tanjung Priok", "Golgota Stella Maris - Pluit", "Haleluya St. Lukas - Sunter", "Salib Suci - Cilincing", "St. Alfonsus - Pademangan", "St. Yakobus Malam - Kelapa Gading", "St. Yakobus Pagi - Kelapa Gading", "St. Yakobus Lansia - Kelapa Gading", "Don Bosco - Danau Sunter", "Regina Caeli - Pantai Indah Kapuk", "Gema Cinta St. Fransiskus Asisi - Tebet", "Gratia Plena Malam - Blok Q", "Keluarga Kudus - Pasar Minggu", "Ratu Rosari - Jagakarsa", "Sedes Sapientiae Pagi - Blok Q", "St. Stefanus Malam - Cilandak", "St. Stefanus Pagi - Cilandak", "St. Yohanes Penginjil - Blok B", "Maria Bunda Penolong Abadi Malam - Rawamangun", "Maria Bunda Pemersatu Pagi - Rawamangun", "Sabda Allah St. Yoseph - Matraman", "St. Aloysius Gonzaga - Cijantung", "St. Anna - Duren Sawit", "St. Gabriel - Pulo Gebang", "St. Robertus Bellarminus - Cililitan", "Duc in Altum - Cilangkap", "St. Antonius Padua - Bidaracina", "St. Bonaventura - Pulomas", "Bunda Hati Kudus - Kemakmuran", "Damai Kristus - Kampung Duri", "Kristus Salvator Malam - Slipi", "Kristus Salvator Pagi - Slipi", "Maria Bunda Perantara - Cideng", "St. Maria De Fatima - Toasebio", "St. Petrus & Paulus - Mangga Besar", "Bethlehem - Bojong Indah", "Maria Bunda Karmel - Tomang", "Maria Kusuma Karmel - Meruya", "Maria Mater Carmeli - Tomang", "St. Maria Imakulata - Kalideres", "St. Fransiskus Asisi - Tomang", "St. Andreas - Kedoya", "St. Kristoforus - Grogol", "St. Matias Rasul - Kosambi Baru", "St. Philipus Rasul - Kapuk", "St. Thomas Rasul - Bojong Indah", "Trinitas - Cengkareng", "Kalvari - Lubang Buaya", "St. Albertus - Harapan Indah", "St. Arnoldus Janssen - Bekasi", "St. Bartolomeus - Taman Galaxi", "St. Clara - Bekasi Utara", "St. Leo Agung - Jatiwaringin", "Ibu Teresa - Cikarang", "St. Yohanes Salib - Kampung Sawah", "Sinar Sabda Allah - Kranji", "St. Stanislaus Kostka - Kranggan", "St. Agustinus - Karawaci", "St. Bernadet - Pinang", "St. Helena - Curug", "St. Odilia - Citra Raya", "St. Perawan Maria Tak Bernoda - Tangerang", "St. Gregorius Agung - Kotabumi", "PW Brigita - Suvarna", "Yoselina - Pinang", "Rasul Barnabas - Pamulang", "St. Laurensius - Alam Sutera", "St. Maria Regina - Bintaro Jaya", "St. Matius Penginjil - Bintaro", "St. Monica - Serpong", "St. Nikodemus - Ciputat", "Beatus Sum - Villa Melati Mas", "Amazing Grace - Komunitas", "Efata - Komunitas", "Fons Vitae - Komunitas", "Gratia - Komunitas", "Kairos - Komunitas", "Keluarga Kasih Yesus - Komunitas", "Keluarga Kudus Allah - Komunitas", "Maria Yoseph - Komunitas", "Project 37 - Komunitas", "Bintang Efrata - Komunitas", "Familia Benedicta - Komunitas", "St. Thomas - Komunitas", "Emanuel - Pluit - Kategorial", "Gloria - Kategorial", "St. Lukas (Medis) - Kategorial", "Mateo Ricci - Kategorial", "Elizabeth Ministry - Kategorial", "Perduki Chapter Barat", "Perduki Chapter Bekasi", "Perduki Chapter Profesional Muda", "Perduki Chapter Pusat", "Perduki Chapter Selatan 1", "Perduki Chapter Selatan 2", "Perduki Chapter Tangerang", "Perduki Chapter Timur", "Perduki Chapter Utara 1", "Perduki Chapter Utara 2"];
+  var KEL = {"Dekenat Pusat": ["Hati Kudus - Kramat", "Kristus Raja - Pejompongan", "St. Theresia Malam - Menteng", "Marcella St. Theresia Pagi - Menteng", "St. Ignatius Loyola - Jalan Malang", "St. Maria Diangkat ke Surga - Katedral", "St. Paskalis Malam - Cempaka Putih", "St. Faustina Pagi - Cempaka Putih"], "Dekenat Utara": ["St. Fransiskus Xaverius - Tanjung Priok", "Golgota Stella Maris - Pluit", "Haleluya St. Lukas - Sunter", "Salib Suci - Cilincing", "St. Alfonsus - Pademangan", "St. Yakobus Malam - Kelapa Gading", "St. Yakobus Pagi - Kelapa Gading", "St. Yakobus Lansia - Kelapa Gading", "Don Bosco - Danau Sunter", "Regina Caeli - Pantai Indah Kapuk"], "Dekenat Selatan": ["Gema Cinta St. Fransiskus Asisi - Tebet", "Gratia Plena Malam - Blok Q", "Keluarga Kudus - Pasar Minggu", "Ratu Rosari - Jagakarsa", "Sedes Sapientiae Pagi - Blok Q", "St. Stefanus Malam - Cilandak", "St. Stefanus Pagi - Cilandak", "St. Yohanes Penginjil - Blok B"], "Dekenat Timur": ["Maria Bunda Penolong Abadi Malam - Rawamangun", "Maria Bunda Pemersatu Pagi - Rawamangun", "Sabda Allah St. Yoseph - Matraman", "St. Aloysius Gonzaga - Cijantung", "St. Anna - Duren Sawit", "St. Gabriel - Pulo Gebang", "St. Robertus Bellarminus - Cililitan", "Duc in Altum - Cilangkap", "St. Antonius Padua - Bidaracina", "St. Bonaventura - Pulomas"], "Dekenat Barat I": ["Bunda Hati Kudus - Kemakmuran", "Damai Kristus - Kampung Duri", "Kristus Salvator Malam - Slipi", "Kristus Salvator Pagi - Slipi", "Maria Bunda Perantara - Cideng", "St. Maria De Fatima - Toasebio", "St. Petrus & Paulus - Mangga Besar"], "Dekenat Barat II": ["Bethlehem - Bojong Indah", "Maria Bunda Karmel - Tomang", "Maria Kusuma Karmel - Meruya", "Maria Mater Carmeli - Tomang", "St. Maria Imakulata - Kalideres", "St. Fransiskus Asisi - Tomang", "St. Andreas - Kedoya", "St. Kristoforus - Grogol", "St. Matias Rasul - Kosambi Baru", "St. Philipus Rasul - Kapuk", "St. Thomas Rasul - Bojong Indah", "Trinitas - Cengkareng"], "Dekenat Bekasi": ["Kalvari - Lubang Buaya", "St. Albertus - Harapan Indah", "St. Arnoldus Janssen - Bekasi", "St. Bartolomeus - Taman Galaxi", "St. Clara - Bekasi Utara", "St. Leo Agung - Jatiwaringin", "Ibu Teresa - Cikarang", "St. Yohanes Salib - Kampung Sawah", "Sinar Sabda Allah - Kranji", "St. Stanislaus Kostka - Kranggan"], "Dekenat Tangerang-1": ["St. Agustinus - Karawaci", "St. Bernadet - Pinang", "St. Helena - Curug", "St. Odilia - Citra Raya", "St. Perawan Maria Tak Bernoda - Tangerang", "St. Gregorius Agung - Kotabumi", "PW Brigita - Suvarna", "Yoselina - Pinang"], "Dekenat Tangerang-2": ["Rasul Barnabas - Pamulang", "St. Laurensius - Alam Sutera", "St. Maria Regina - Bintaro Jaya", "St. Matius Penginjil - Bintaro", "St. Monica - Serpong", "St. Nikodemus - Ciputat", "Beatus Sum - Villa Melati Mas"], "Komunitas": ["Amazing Grace - Komunitas", "Efata - Komunitas", "Fons Vitae - Komunitas", "Gratia - Komunitas", "Kairos - Komunitas", "Keluarga Kasih Yesus - Komunitas", "Keluarga Kudus Allah - Komunitas", "Maria Yoseph - Komunitas", "Project 37 - Komunitas", "Bintang Efrata - Komunitas", "Familia Benedicta - Komunitas", "St. Thomas - Komunitas"], "Kategorial": ["Emanuel - Pluit - Kategorial", "Gloria - Kategorial", "St. Lukas (Medis) - Kategorial", "Mateo Ricci - Kategorial", "Elizabeth Ministry - Kategorial"], "Perduki": ["Perduki Chapter Barat", "Perduki Chapter Bekasi", "Perduki Chapter Profesional Muda", "Perduki Chapter Pusat", "Perduki Chapter Selatan 1", "Perduki Chapter Selatan 2", "Perduki Chapter Tangerang", "Perduki Chapter Timur", "Perduki Chapter Utara 1", "Perduki Chapter Utara 2"]};
   var C = window.BPK_PRESENSI || {};
   var $ = function (id) { return document.getElementById(id); };
-  var dl = $('daftar-unit');
-  UNIT.forEach(function (u) { var o = document.createElement('option'); o.value = u; dl.appendChild(o); });
+  var LAIN = '__lain__';
+  Object.keys(KEL).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = k; $('kel').appendChild(o); });
+  $('kel').addEventListener('change', function () {
+    var u = $('unit'), k = this.value;
+    u.innerHTML = '<option value="">' + (k ? 'Pilih…' : 'Pilih nomor 2 dulu…') + '</option>';
+    (KEL[k] || []).forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; u.appendChild(o); });
+    if (k) { var o = document.createElement('option'); o.value = LAIN; o.textContent = 'Lainnya (tulis sendiri)'; u.appendChild(o); }
+    u.disabled = !k; $('unit-lain').hidden = true; $('unit-lain').value = '';
+  });
+  $('unit').addEventListener('change', function () {
+    var lain = this.value === LAIN; $('unit-lain').hidden = !lain; if (lain) $('unit-lain').focus();
+  });
+  function unitDipilih() { var v = $('unit').value; return v === LAIN ? $('unit-lain').value.trim() : v; }
 
   function rpc(fn, args) {
     return fetch(C.SUPABASE_URL + '/rest/v1/rpc/' + fn, {
@@ -128,17 +141,18 @@ button{font:inherit;cursor:pointer}
 
   $('f').addEventListener('submit', function (e) {
     e.preventDefault();
-    var nama = $('nama').value.trim(), unit = $('unit').value.trim();
+    var nama = $('nama').value.trim(), kel = $('kel').value, unit = unitDipilih();
     var t = document.querySelector('input[name=tugas]:checked');
     if (nama.length < 2) { pesan('Isi nama Anda.', 'err'); $('nama').focus(); return; }
-    if (unit.length < 2) { pesan('Isi nama PD/Komkat/Perduki.', 'err'); $('unit').focus(); return; }
-    if (!t) { pesan('Pilih penugasan.', 'err'); return; }
+    if (!kel) { pesan('Pilih Dekenat/Komunitas/Kategorial/Perduki.', 'err'); $('kel').focus(); return; }
+    if (unit.length < 2) { pesan('Pilih atau tulis nama PD/Komkat/Perduki.', 'err'); ($('unit').value === LAIN ? $('unit-lain') : $('unit')).focus(); return; }
+    if (!t) { pesan('Pilih Anda mendaftar sebagai apa.', 'err'); return; }
     $('kirim').disabled = true; pesan('Mengirim…');
-    rpc('daftar_hadir', { p_nama: nama, p_unit: unit, p_tugas: t.value }).then(function (h) {
+    rpc('daftar_hadir', { p_nama: nama, p_unit: unit, p_tugas: t.value, p_kelompok: kel }).then(function (h) {
       $('kirim').disabled = false;
       if (h && h.ok) {
         $('f').hidden = true; $('selesai').hidden = false;
-        $('ringkas').textContent = nama + ' · ' + unit + ' · ' + t.value;
+        $('ringkas').textContent = nama + ' · ' + unit + ' (' + kel + ') · ' + (t.value === 'Koordinator' ? 'Koordinator' : t.value);
         pesan('');
       } else if (h && h.alasan === 'sudah') {
         pesan('Nama ini sudah terdaftar untuk ' + unit + '. Tidak perlu mendaftar lagi.', 'ok');
@@ -154,7 +168,7 @@ button{font:inherit;cursor:pointer}
   });
 
   $('lagi').addEventListener('click', function () {
-    $('f').reset(); $('selesai').hidden = true; $('f').hidden = false; pesan(''); $('nama').focus();
+    $('f').reset(); $('kel').dispatchEvent(new Event('change')); $('selesai').hidden = true; $('f').hidden = false; pesan(''); $('nama').focus();
   });
 })();
 </script>
