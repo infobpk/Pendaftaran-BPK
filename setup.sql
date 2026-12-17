@@ -255,3 +255,18 @@ begin
   end if;
   delete from public.pendaftaran where id = p_id;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- Tombol buka/tutup pendaftaran di halaman Presensi (17 Des 2026). Sudah dijalankan.
+create or replace function public.atur_pendaftaran_buka(p_buka boolean)
+returns boolean language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not coalesce((select p.admin from public.panitia p where p.user_id = auth.uid()), false) then
+    raise exception 'khusus admin' using errcode = '42501';
+  end if;
+  insert into public.pengaturan (kunci, nilai) values ('pendaftaran_buka', case when p_buka then 'ya' else 'tidak' end)
+  on conflict (kunci) do update set nilai = excluded.nilai;
+  return p_buka;
+end $$;
+revoke all on function public.atur_pendaftaran_buka(boolean) from public, anon;
+grant execute on function public.atur_pendaftaran_buka(boolean) to authenticated;

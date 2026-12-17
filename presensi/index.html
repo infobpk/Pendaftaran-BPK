@@ -118,7 +118,8 @@ details.atur input[type=text]{width:100%}
   <p class="lama layar" id="lama" hidden></p>
   <p class="link layar khusus-admin">Form pendaftaran: <code id="url-daftar"></code>
     <button class="btn" id="salin" type="button">Salin link</button>
-    <span id="status-daftar"></span></p>
+    <span id="status-daftar"></span>
+    <button class="btn utama" id="b-buka" type="button" hidden></button></p>
 
   <div class="stat">
     <div><b id="s-daftar">0</b><span>Terdaftar</span></div>
@@ -236,6 +237,8 @@ details.atur input[type=text]{width:100%}
     sel.value = dilihat;
     document.title = 'Presensi ' + (a.nama || '') + ' - BPK PKK KAJ';
     $('status-daftar').innerHTML = a.buka ? '<span class="tag" style="background:#d6f5e3">Pendaftaran dibuka</span>' : '<span class="tag" style="background:#f3d6d8">Pendaftaran ditutup</span>';
+    var bb = $('b-buka'); bb.hidden = !DATA.admin; bb.disabled = false; bb.dataset.buka = a.buka ? '1' : '';
+    bb.textContent = a.buka ? 'Tutup pendaftaran' : 'Buka pendaftaran';
     var hadir = B.filter(function (x) { return x.hadir; }).length;
     $('s-daftar').textContent = B.filter(function (x) { return x.sumber !== 'go show'; }).length;
     $('s-hadir').textContent = hadir;
@@ -337,6 +340,17 @@ details.atur input[type=text]{width:100%}
     if (r.error || !(r.data && r.data.ok)) { msg('msg', 'Gagal menyimpan go show' + (r.error ? ': ' + r.error.message : '.'), 'err'); return; }
     tr.querySelectorAll('input').forEach(function (x) { x.value = ''; }); tr.querySelectorAll('select').forEach(function (x) { x.value = ''; });
     msg('msg', n + ' dicatat hadir (go show).', 'ok');
+    await muat(true);
+  });
+
+  // --- Tombol buka/tutup pendaftaran (admin) ---
+  $('b-buka').addEventListener('click', async function () {
+    var b = this, mau = !b.dataset.buka;
+    if (!window.confirm(mau ? 'Buka form pendaftaran? Pengunjung bisa mendaftar lagi.' : 'Tutup form pendaftaran? Pengunjung tidak bisa mendaftar sampai dibuka lagi.')) return;
+    b.disabled = true;
+    var r = await sb.rpc('atur_pendaftaran_buka', { p_buka: mau });
+    if (r.error) { b.disabled = false; window.alert('Gagal: ' + r.error.message); return; }
+    // tetap di acara yang sedang dilihat
     await muat(true);
   });
 

@@ -14,6 +14,10 @@ Situs terpisah dari situs Info BPK, dengan proyek Supabase sendiri.
 - `setup.sql`: menyiapkan tabel dan aturan di Supabase. Jalankan sekali.
 - `tambah-panitia.sql`: mendaftarkan akun panitia atau admin.
 
+## Buka / tutup pendaftaran
+Buka halaman **Presensi** (`presensi/`), masuk sebagai **admin panitia**, lalu klik tombol
+**Tutup pendaftaran** / **Buka pendaftaran** di sebelah status (di bawah link form). Berlaku langsung.
+
 ## Banyak acara bergantian
 Hanya satu acara yang dibuka dalam satu waktu. Untuk memulai acara baru, buka halaman Presensi, bagian
 **Pengaturan acara (admin)**, ganti nama acara, lalu klik Simpan. Daftar acara sebelumnya tetap tersimpan
