@@ -14,6 +14,14 @@ Situs terpisah dari situs Info BPK, dengan proyek Supabase sendiri.
 - `setup.sql`: menyiapkan tabel dan aturan di Supabase. Jalankan sekali.
 - `tambah-panitia.sql`: mendaftarkan akun panitia atau admin.
 
+## Link berbeda untuk setiap acara
+Link form selalu berisi **kode acara**, misalnya
+`https://infobpk.github.io/Pendaftaran-BPK/?acara=pertemuan-awal-tahun-bpk-pkk-kaj-2027`.
+- Kode dibuat otomatis dari nama acara saat admin menyimpan **Pengaturan acara** di halaman Presensi.
+- Link yang benar selalu ada di halaman Presensi (tombol **Salin link**). Bagikan link itu.
+- Link acara yang sudah lewat menampilkan "Link ini untuk acara yang sudah lewat" dan tidak menerima pendaftaran.
+- Link lama tanpa kode (`…/Pendaftaran-BPK/`) hanya berlaku untuk **Pertemuan Awal Tahun BPK PKK KAJ 2027**.
+
 ## Buka / tutup pendaftaran
 Buka halaman **Presensi** (`presensi/`), masuk sebagai **admin panitia**, lalu klik tombol
 **Tutup pendaftaran** / **Buka pendaftaran** di sebelah status (di bawah link form). Berlaku langsung.

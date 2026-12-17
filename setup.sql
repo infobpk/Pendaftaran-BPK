@@ -270,3 +270,12 @@ begin
 end $$;
 revoke all on function public.atur_pendaftaran_buka(boolean) from public, anon;
 grant execute on function public.atur_pendaftaran_buka(boolean) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Link berbeda per acara (17 Des 2026). Sudah dijalankan, tidak perlu diulang.
+-- Link form: https://infobpk.github.io/Pendaftaran-BPK/?acara=<kode>
+-- <kode> dibuat otomatis dari nama acara saat admin menyimpan Pengaturan acara.
+-- Link lama tanpa kode hanya berlaku untuk acara di pengaturan 'acara_tanpa_kode'
+-- (Pertemuan Awal Tahun BPK PKK KAJ 2027). Fungsi: slug_acara, kode_cocok, info_form,
+-- daftar_acara, daftar_hadir_inti; daftar_hadir/atur_acara/presensi_data diperbarui.
+-- Definisi lengkap: lihat riwayat migrasi Supabase "link_per_acara".

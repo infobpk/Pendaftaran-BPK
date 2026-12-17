@@ -199,7 +199,7 @@ details.atur input[type=text]{width:100%}
   Object.keys(KEL).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = k; $('f-kel').appendChild(o); });
   var dl = $('daftar-unit');
   UNIT.forEach(function (u) { var o = document.createElement('option'); o.value = u; dl.appendChild(o); });
-  var urlDaftar = new URL('../', location.href).href;
+  var urlDasar = new URL('../', location.href).href, urlDaftar = urlDasar;
   $('url-daftar').textContent = urlDaftar;
 
   function msg(id, t, k) { var m = $(id); m.textContent = t || ''; m.className = 'msg' + (k ? ' ' + k : ''); }
@@ -237,6 +237,7 @@ details.atur input[type=text]{width:100%}
     sel.value = dilihat;
     document.title = 'Presensi ' + (a.nama || '') + ' - BPK PKK KAJ';
     $('status-daftar').innerHTML = a.buka ? '<span class="tag" style="background:#d6f5e3">Pendaftaran dibuka</span>' : '<span class="tag" style="background:#f3d6d8">Pendaftaran ditutup</span>';
+    if (DATA.kode) { urlDaftar = urlDasar + '?acara=' + encodeURIComponent(DATA.kode); $('url-daftar').textContent = urlDaftar; }
     var bb = $('b-buka'); bb.hidden = !DATA.admin; bb.disabled = false; bb.dataset.buka = a.buka ? '1' : '';
     bb.textContent = a.buka ? 'Tutup pendaftaran' : 'Buka pendaftaran';
     var hadir = B.filter(function (x) { return x.hadir; }).length;

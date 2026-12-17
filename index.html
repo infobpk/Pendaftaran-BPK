@@ -130,7 +130,15 @@ button{font:inherit;cursor:pointer}
   }
   function pesan(t, jenis) { var p = $('pesan'); p.textContent = t; p.className = 'pesan' + (jenis ? ' ' + jenis : ''); }
 
-  rpc('info_acara').then(function (a) {
+  var KODE = (new URLSearchParams(location.search).get('acara') || '').trim();
+  function linkLama() {
+    $('f').hidden = true; $('tutup').hidden = false;
+    $('tutup').textContent = 'Link ini untuk acara yang sudah lewat, jadi pendaftarannya sudah ditutup. Mintalah link pendaftaran terbaru kepada panitia.';
+    var bn = document.querySelector('.banner'); if (bn) bn.hidden = true;
+    $('acara').textContent = 'Pendaftaran'; $('acara').classList.remove('sr'); $('tgl').textContent = '';
+  }
+  rpc('info_form', { p_kode: KODE || null }).then(function (a) {
+    if (!a.cocok) { linkLama(); return; }
     $('acara').textContent = a.nama || 'Pendaftaran';
     $('subjudul').textContent = a.subjudul || '';
     var bn = document.querySelector('.banner');
@@ -153,7 +161,7 @@ button{font:inherit;cursor:pointer}
     if (unit.length < 2) { pesan('Pilih atau tulis nama PD/Komkat/Perduki.', 'err'); ($('unit').value === LAIN ? $('unit-lain') : $('unit')).focus(); return; }
     if (!t) { pesan('Pilih Anda mendaftar sebagai apa.', 'err'); return; }
     $('kirim').disabled = true; pesan('Mengirim…');
-    rpc('daftar_hadir', { p_nama: nama, p_unit: unit, p_tugas: t.value, p_kelompok: kel }).then(function (h) {
+    rpc('daftar_acara', { p_nama: nama, p_unit: unit, p_tugas: t.value, p_kelompok: kel, p_kode: KODE || null }).then(function (h) {
       $('kirim').disabled = false;
       if (h && h.ok) {
         $('f').hidden = true; $('selesai').hidden = false;
@@ -161,6 +169,8 @@ button{font:inherit;cursor:pointer}
         pesan('');
       } else if (h && h.alasan === 'sudah') {
         pesan('Nama ini sudah terdaftar untuk ' + unit + '. Tidak perlu mendaftar lagi.', 'ok');
+      } else if (h && h.alasan === 'link') {
+        linkLama();
       } else if (h && h.alasan === 'tutup') {
         $('f').hidden = true; $('tutup').hidden = false;
       } else {
